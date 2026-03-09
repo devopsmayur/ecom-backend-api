@@ -11,7 +11,7 @@ router.get("/", (req, res) => {
         id: "ord_001",
         userId: "usr_123",
         status: "pending",
-        totalAmount: 59.98,
+        total: 59.98,
         items: [{ productId: "prod_01", quantity: 2, unitPrice: 29.99 }],
         createdAt: new Date().toISOString(),
       },
@@ -31,7 +31,7 @@ router.post("/", (req, res) => {
     id: `ord_${Date.now()}`,
     userId,
     status: "pending",
-    totalAmount: items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0),
+    total: items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0),
     items,
     createdAt: new Date().toISOString(),
   };
