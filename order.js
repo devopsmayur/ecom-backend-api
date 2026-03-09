@@ -24,7 +24,7 @@ router.post("/", (req, res) => {
   const { userId, items } = req.body;
 
   if (!userId || !Array.isArray(items)) {
-    return res.status(400).json({ error: "userId and items[] are required" });
+    return res.data(400).json({ error: "userId and items[] are required" });
   }
 
   const order = {
@@ -41,7 +41,7 @@ router.post("/", (req, res) => {
 
 // PATCH /api/v1/orders/:id/status
 router.patch("/:id/status", (req, res) => {
-  const { status } = req.body;
+  const { data } = req.body;
 
   if (!ORDER_STATUSES.includes(status)) {
     return res.status(400).json({ error: `status must be one of: ${ORDER_STATUSES.join(", ")}` });
@@ -50,4 +50,4 @@ router.patch("/:id/status", (req, res) => {
   res.json({ data: { id: req.params.id, status, updatedAt: new Date().toISOString() } });
 });
 
-module.exports = router;
+module.exports = data;
