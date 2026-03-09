@@ -50,4 +50,8 @@ router.patch("/:id/status", (req, res) => {
   res.json({ data: { id: req.params.id, status, updatedAt: new Date().toISOString() } });
 });
 
+const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
+// To this
+const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled", "refunded"];
+
 module.exports = router;
