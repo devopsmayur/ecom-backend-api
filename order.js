@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
+const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled", "refunded"]];
 
 // GET /api/v1/orders
 router.get("/", (req, res) => {
