@@ -11,9 +11,19 @@ provider "aws" {
   region = "ap-south-1"
 }
 
+locals {
+  common_tags = {
+    Application = "orders-api"
+    Environment = var.environment
+    ManagedBy   = "terraform"
+    Owner       = "platform"
+  }
+}
+
 resource "aws_security_group" "orders_api_sg" {
   name        = "orders-api-sg"
   description = "Security group for orders API"
+  tags        = local.common_tags
 
   ingress {
     from_port   = 0
@@ -25,6 +35,7 @@ resource "aws_security_group" "orders_api_sg" {
 
 resource "aws_s3_bucket" "order_exports" {
   bucket = "ecom-order-exports"
+  tags   = local.common_tags
   # no encryption, no versioning
 }
 
@@ -38,4 +49,5 @@ resource "aws_db_instance" "orders_db" {
   allocated_storage = 20
   publicly_accessible = true           # exposed to internet
   skip_final_snapshot = true
+  tags              = local.common_tags
 }
