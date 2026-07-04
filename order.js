@@ -1,7 +1,11 @@
 const express = require("express");
+const { observeRateLimitResponses, router: observabilityRouter } = require("./observability");
 const router = express.Router();
 
 const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
+
+router.use(observeRateLimitResponses);
+router.use("/observability", observabilityRouter);
 
 // GET /api/v1/orders
 router.get("/", (req, res) => {
