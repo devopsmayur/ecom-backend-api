@@ -33,11 +33,20 @@ const DEFAULT_CURRENCY = "USD";
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** All monetary values stored as integer cents to avoid floating-point drift */
+/**
+ * Converts a dollar amount to integer cents.
+ * @param {number} dollars - The amount in dollars.
+ * @return {number} The rounded amount in cents.
+ */
 function toCents(dollars) {
   return Math.round(dollars * 100);
 }
 
+/**
+ * Calculates subtotal, tax, total, and currency for order line items.
+ * @param {Array<Object>} lineItems - Line items containing integer-cent totals.
+ * @return {{subtotal: number, tax: number, total: number, currency: string}} The pricing breakdown in integer cents.
+ */
 function buildPricing(lineItems) {
   const subtotal = lineItems.reduce((s, li) => s + li.lineTotal, 0);
   const tax = Math.round(subtotal * TAX_RATE);
@@ -49,6 +58,11 @@ function buildPricing(lineItems) {
   };
 }
 
+/**
+ * Normalizes raw order data into a line item with product details, quantity, and cent-based totals.
+ * @param {Object} raw - Raw line-item data containing product and pricing fields.
+ * @return {Object} The normalized line item.
+ */
 function toLineItem(raw) {
   return {
     product: {
@@ -61,6 +75,12 @@ function toLineItem(raw) {
   };
 }
 
+/**
+ * Builds Unix epoch timestamps for an order's creation and optional update times.
+ * @param {Date} createdDate - The order creation date.
+ * @param {Date} updatedDate - The optional order update date.
+ * @return {{created: number, updated: number|null}} The creation timestamp and update timestamp, or `null` when no update date is provided.
+ */
 function buildTimestamps(createdDate, updatedDate) {
   return {
     created: Math.floor(createdDate.getTime() / 1000), // Unix epoch seconds
@@ -70,6 +90,13 @@ function buildTimestamps(createdDate, updatedDate) {
   };
 }
 
+/**
+ * Builds a standardized error response payload.
+ * @param {string} code - The error code.
+ * @param {string} message - The error message.
+ * @param {Array} [details=[]] - Additional error details.
+ * @return {{error: {code: string, message: string, details?: Array}}} The structured error response.
+ */
 function errorResponse(code, message, details = []) {
   return {
     error: {
