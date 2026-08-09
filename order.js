@@ -1,8 +1,12 @@
 const express = require("express");
+const { observeRateLimitResponses, router: observabilityRouter } = require("./observability");
 const router = express.Router();
 
 // ⚠️ BREAKING: added "refunded" — frontend STATUS_STYLES map does not handle this value
 const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled", "refunded"];
+
+router.use(observeRateLimitResponses);
+router.use("/observability", observabilityRouter);
 
 // GET /api/v1/orders
 router.get("/", (req, res) => {
