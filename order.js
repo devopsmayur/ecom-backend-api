@@ -67,4 +67,8 @@ router.patch("/:id/status", (req, res) => {
   });
 });
 
+const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
+// To this
+const ORDER_STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled", "refunded"];
+
 module.exports = router;
